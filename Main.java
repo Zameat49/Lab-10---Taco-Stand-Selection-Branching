@@ -29,7 +29,7 @@ public class Main
 
 		Main.printWelcome();
 		System.out.println("\n");
-		
+
 		Main.takeOrder();
 		//call takeOrder more times if you'd like! (once everything works once though!)
 
@@ -51,7 +51,7 @@ public class Main
 		//ascii art credit:
 		//https://mizbizbby.tumblr.com/post/12937794639/happy-taco-ascii-art-for-taco-thursday
 	}
-	
+
 	/**
 	 * Prints menu and prompts user for input for kind of taco and number in order. If tacos are available,
 	 * will update total funds and confirm order with user, otherwise error message given
@@ -69,15 +69,21 @@ public class Main
 		//CALCULATION + OUTPUT SECTION
 		TacoStand.updateTotalFunds(option, numTacosOrdered);
 		Main.printConfirmation(numTacosOrdered);
+		TacoStand.areTacosAvailable(option, numTacosOrdered);
 	}
 
 	/**
 	 * Prints confirmation message that varies based on number of tacos in order
-	 * 
+	 *
 	 * @param numTacos
 	 */
 	public static void printConfirmation(int numTacos) //TODO: upgrade per documentation
 	{
+		if (TacoStand.areTacosAvailable() == false)
+			System.out.println("We don't have that many tacos, sorry! Try again :(")
+
+
+
 		System.out.println("Here you go, buen provecho!");
 		System.out.println("🌮");
 	}
