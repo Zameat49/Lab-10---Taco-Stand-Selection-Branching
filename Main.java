@@ -3,8 +3,7 @@
 // CS111 SECTION #:
 // DATE:
 
-public class Main
-{
+public class Main {
 
 	/**
 	 * ALGORITHM:
@@ -15,8 +14,7 @@ public class Main
 	 * - Take customer order
 	 * - Print status of stand (when its closed)
 	 */
-	public static void main(String[] args)
-	{
+	public static void main(String[] args) {
 		//DECLARATION + INITIALIZATION SECTION
 		TacoStand.initialize();
 
@@ -25,7 +23,7 @@ public class Main
 		TacoStand.orderSupplies(15);
 
 		System.out.println("OPENING UP THE STAND...");
-		System.out.println( TacoStand.getStatus() +"\n\n");
+		System.out.println(TacoStand.getStatus() + "\n\n");
 
 		Main.printWelcome();
 		System.out.println("\n");
@@ -39,8 +37,7 @@ public class Main
 	/**
 	 * Outputs welcome message to start program that user sees
 	 */
-	public static void printWelcome()
-	{
+	public static void printWelcome() {
 		UtilityBelt.printCentered(50, "Welcome to MCC Taco Stand!");
 		UtilityBelt.printCentered(50, "┈┈┈┈╭╯╭╯╭╯┈┈┈┈┈");
 		UtilityBelt.printCentered(50, "┈┈┈╱▔▔▔▔▔╲▔╲┈┈┈");
@@ -68,23 +65,22 @@ public class Main
 
 		//CALCULATION + OUTPUT SECTION
 		TacoStand.updateTotalFunds(option, numTacosOrdered);
-		Main.printConfirmation(numTacosOrdered);
+		Main.printConfirmation(option, numTacosOrdered);
 		TacoStand.areTacosAvailable(option, numTacosOrdered);
 	}
 
 	/**
 	 * Prints confirmation message that varies based on number of tacos in order
 	 *
-	 * @param numTacos
+	 * @param tacoOption menu option (kind of taco)
+	 * @param numTacos   number of tacos as part of order
 	 */
-	public static void printConfirmation(int numTacos) //TODO: upgrade per documentation
-	{
-		if (TacoStand.areTacosAvailable() == false)
-			System.out.println("We don't have that many tacos, sorry! Try again :(")
-
-
-
-		System.out.println("Here you go, buen provecho!");
-		System.out.println("🌮");
+	public static void printConfirmation(int tacoOption, int numTacos) {
+		if (TacoStand.areTacosAvailable(tacoOption, numTacos) == false) {
+			System.out.println("We don't have that many tacos, sorry! Try again :(");
+		} else {
+			System.out.println("Here you go, buen provecho!");
+			System.out.println("🌮");
+		}
 	}
 }
